@@ -1,9 +1,10 @@
 <script lang="ts" setup>
 import type { ContentItem } from '~/types/blog'
 import { toBlogCardPost } from '~/utils/blog'
+import { withoutDrafts } from '~/utils/drafts'
 
 const { data } = await useAsyncData('trending-post', () =>
-  queryCollection('content').where('path', 'LIKE', '/blogs/%').limit(3).all(),
+  withoutDrafts(queryCollection('content')).where('path', 'LIKE', '/blogs/%').limit(3).all(),
 )
 
 const formattedData = computed(() => {
