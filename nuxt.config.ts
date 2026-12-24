@@ -37,6 +37,12 @@ export default defineNuxtConfig({
     description: seoData.description,
   },
 
+  hooks: {
+    'content:file:afterParse'({ content }) {
+      if (content.published === false) content.sitemap = false
+    },
+  },
+
   app: {
     head: {
       charset: 'utf-16',
