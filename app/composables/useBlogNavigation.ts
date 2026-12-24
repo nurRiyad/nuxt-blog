@@ -1,8 +1,9 @@
 import type { ContentItem } from '@/types/blog'
+import { withoutDrafts } from '@/utils/drafts'
 
 export const useBlogNavigation = async (currentPath: string) => {
   // Fetch all blog posts
-  const { data: allBlogs } = await useAsyncData('all-blogs-for-navigation', () => queryCollection('content').all())
+  const { data: allBlogs } = await useAsyncData('all-blogs-for-navigation', () => withoutDrafts(queryCollection('content')).all())
 
   // Find current post index
   const currentPostIndex = computed(() => {
