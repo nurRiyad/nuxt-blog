@@ -1,15 +1,6 @@
 <script lang="ts" setup>
 import type { ContentItem } from '~/types/blog'
-import { toBlogCardPost } from '~/utils/blog'
-
-// Parse dates in the format "1st Mar 2023" and skip content without a valid date.
-function parseCustomDate(dateValue: unknown): Date | null {
-  if (typeof dateValue !== 'string') return null
-
-  const normalizedDate = dateValue.trim().replace(/(\d+)(st|nd|rd|th)(?=\s|$)/i, '$1')
-  const date = new Date(normalizedDate)
-  return Number.isNaN(date.getTime()) ? null : date
-}
+import { parseCustomDate, toBlogCardPost } from '~/utils/blog'
 
 // Get Last 6 Publish Post from the content/blog directory
 const { data } = await useAsyncData('recent-post', () =>

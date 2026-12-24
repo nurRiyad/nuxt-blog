@@ -14,3 +14,12 @@ export function toBlogCardPost(article: ContentItem, imageFallback = '/not-found
     published: article.published === true,
   }
 }
+
+// Parse dates in the format "1st Mar 2023". Returns null for anything that is not a valid date.
+export function parseCustomDate(dateValue: unknown): Date | null {
+  if (typeof dateValue !== 'string') return null
+
+  const normalizedDate = dateValue.trim().replace(/(\d+)(st|nd|rd|th)(?=\s|$)/i, '$1')
+  const date = new Date(normalizedDate)
+  return Number.isNaN(date.getTime()) ? null : date
+}
