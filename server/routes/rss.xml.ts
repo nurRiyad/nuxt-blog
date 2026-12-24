@@ -1,5 +1,6 @@
 import { Feed } from 'feed'
 import { queryCollection } from '@nuxt/content/server'
+import { parseCustomDate } from '../../app/utils/blog'
 
 const basePath = 'https://blog-nurriyad.vercel.app'
 
@@ -30,7 +31,8 @@ export default defineEventHandler(async (event) => {
       link: basePath + doc.path,
       description: doc.description,
       content: doc.description,
-      date: new Date(doc.meta?.date as string),
+      // The feed leaves out pubDate when there is no date.
+      date: parseCustomDate(doc.date) as Date,
     })
   })
 
