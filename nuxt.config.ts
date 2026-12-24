@@ -35,6 +35,23 @@ export default defineNuxtConfig({
     domain: seoData.mySite,
     title: seoData.title,
     description: seoData.description,
+    sections: [
+      {
+        title: 'Content',
+        contentCollection: 'content',
+        contentFilters: [
+          { field: 'extension', operator: '=', value: 'md' },
+          // Skips drafts but keeps posts without a `published` field, which `<>` would drop.
+          { field: 'published', operator: 'IS DISTINCT FROM' as '<>', value: '0' },
+        ],
+      },
+    ],
+  },
+
+  hooks: {
+    'content:file:afterParse'({ content }) {
+      if (content.published === false) content.sitemap = false
+    },
   },
 
   app: {

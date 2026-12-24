@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { makeFirstCharUpper } from '@/utils/helper'
+import { withoutDrafts } from '~/utils/drafts'
 
-const { data } = await useAsyncData('all-blog-post-by-category', () => queryCollection('content').all())
+const { data } = await useAsyncData('all-blog-post-by-category', () => withoutDrafts(queryCollection('content')).all())
 const title = 'Categories'
 const description = 'Below are the topics I have written about or plan to cover in future blog posts.'
 

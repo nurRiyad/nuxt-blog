@@ -2,8 +2,9 @@
 import Fuse from 'fuse.js'
 import type { ContentItem } from '~/types/blog'
 import { toBlogCardPost } from '~/utils/blog'
+import { withoutDrafts } from '~/utils/drafts'
 
-const { data } = await useAsyncData('all-blog-post', () => queryCollection('content').all())
+const { data } = await useAsyncData('all-blog-post', () => withoutDrafts(queryCollection('content')).all())
 
 const elementPerPage = ref(8)
 const pageNumber = ref(1)

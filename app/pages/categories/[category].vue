@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { toBlogCardPost } from '~/utils/blog'
+import { withoutDrafts } from '~/utils/drafts'
 
 const route = useRoute()
 
@@ -14,7 +15,7 @@ const category = computed(() => {
 })
 
 const { data } = await useAsyncData(`category-data-${category.value}`, () =>
-  queryCollection('content')
+  withoutDrafts(queryCollection('content'))
     .all()
     .then((articles) => articles.filter((article) => article.tags?.includes(category.value))),
 )
