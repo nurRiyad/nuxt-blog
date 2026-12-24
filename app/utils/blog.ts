@@ -21,5 +21,9 @@ export function parseCustomDate(dateValue: unknown): Date | null {
 
   const normalizedDate = dateValue.trim().replace(/(\d+)(st|nd|rd|th)(?=\s|$)/i, '$1')
   const date = new Date(normalizedDate)
-  return Number.isNaN(date.getTime()) ? null : date
+  if (Number.isNaN(date.getTime())) return null
+
+  // A date without a time is read as local midnight (ISO dates as UTC): use UTC so the day is the same on any server.
+  if (/\d:\d|^\d{4}(-\d\d){0,2}$/.test(normalizedDate)) return date
+  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()))
 }
